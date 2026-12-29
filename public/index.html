@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="themeColorMeta" content="#f4f1ea">
+  <meta name="description" content="纯浏览器端多媒体剪辑与格式转换工作台，支持视频、音频、图片、字幕编辑与批量转码，所有文件仅在本机处理。">
+  <title>剪辑台 · 本地多媒体工作台</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=0.1.0">
+  <link rel="stylesheet" href="./css/tokens.css?v=0.1.0">
+  <link rel="stylesheet" href="./css/shell.css?v=0.1.0">
+  <link rel="stylesheet" href="./css/views.css?v=0.1.0">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-frame"></span>
+          <span class="mark-cursor"></span>
+        </span>
+        <span class="brand-text">剪辑台</span>
+      </a>
+      <span class="header-nav-divider" aria-hidden="true"></span>
+      <nav class="top-nav" id="topNav" aria-label="主导航">
+        <a href="#home" class="nav-tab" data-route="home" data-label="工作台">工作台</a>
+        <a href="#video" class="nav-tab" data-route="video" data-label="视频">视频</a>
+        <a href="#audio" class="nav-tab" data-route="audio" data-label="音频">音频</a>
+        <a href="#image" class="nav-tab" data-route="image" data-label="图片">图片</a>
+        <a href="#subtitle" class="nav-tab" data-route="subtitle" data-label="字幕">字幕</a>
+        <a href="#batch" class="nav-tab" data-route="batch" data-label="批量">批量</a>
+        <a href="#probe" class="nav-tab" data-route="probe" data-label="探针">探针</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="engineBtn" title="音视频引擎与缓存" aria-label="音视频引擎与缓存">
+          <span class="engine-dot" id="engineDot" aria-hidden="true"></span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="fullscreenBtn" title="切换全屏" aria-label="切换全屏"></button>
+        <button type="button" class="icon-btn" id="themeBtn" title="切换明暗主题" aria-label="切换明暗主题"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="appRoot" tabindex="-1"></main>
+
+  <div class="modal-backdrop" id="engineDrawer" hidden>
+    <div class="modal-card engine-card" role="dialog" aria-modal="true" aria-labelledby="engineTitle">
+      <div class="modal-head">
+        <h2 id="engineTitle">音视频引擎</h2>
+        <button type="button" class="icon-btn icon-btn-sm" id="engineCloseBtn" aria-label="关闭"></button>
+      </div>
+      <div class="engine-body">
+        <div class="kv-line"><span>当前状态</span><strong id="engStatusText">未加载</strong></div>
+        <div class="kv-line"><span>本地缓存</span><strong class="tabular" id="engCacheText">无</strong></div>
+        <div class="progress-bar" id="engProgWrap" hidden><div class="progress-fill" id="engProgFill"></div></div>
+
+        <label class="field">
+          <span>下载源</span>
+          <select id="engSourceSelect" class="select"></select>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="engPreloadBtn">预载引擎</button>
+          <button type="button" class="btn btn-secondary" id="engClearCacheBtn">清理缓存</button>
+          <button type="button" class="btn btn-danger" id="engStopBtn" hidden>停止</button>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="offline-box">
+          <span class="section-label">离线核心加载</span>
+          <div class="form-grid-2">
+            <label class="btn btn-secondary btn-sm file-label">
+              <span id="engLocalJsLabel">选择 ffmpeg-core.js</span>
+              <input type="file" id="engLocalJsInput" accept=".js" hidden>
+            </label>
+            <label class="btn btn-secondary btn-sm file-label">
+              <span id="engLocalWasmLabel">选择 ffmpeg-core.wasm</span>
+              <input type="file" id="engLocalWasmInput" accept=".wasm" hidden>
+            </label>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="engLoadLocalBtn">从本地文件启用</button>
+        </div>
+
+        <details class="cmd-details">
+          <summary>运行日志</summary>
+          <pre class="code-box eng-log" id="engLogBox"></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js?v=0.1.0"></script>
+</body>
+</html>
