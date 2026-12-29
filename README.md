@@ -60,13 +60,16 @@ Project_07_media-workbench/
 
 ## 常用入口与命令
 
+- **在线站点**：https://rogent-z.github.io/media-workbench/
+- **GitHub 仓库**：https://github.com/RoGent-Z/media-workbench
+- **Release**：https://github.com/RoGent-Z/media-workbench/releases/tag/v0.1.0
 - 运行全部测试：`npm test`（Windows PowerShell 5.1 使用 `npm.cmd test`）
 - 启动本地预览：`npm run serve`（访问 `http://127.0.0.1:4177/`）
 - 部署方式：推送至 GitHub 仓库 `main` 分支后，由 `.github/workflows/deploy.yml` 自动运行测试并部署 `public/` 至 GitHub Pages。
 
 ## 当前状态
 
-- `v0.1.0`：本地全部功能开发、自动化测试与无头 Edge 验证已完成，尚未创建远端 GitHub 仓库与推送上线（等待用户确认仓库名与公开状态后一键部署）。
+- `v0.1.0` 已发布上线（Actions Run `52509278234`：`build` / `deploy` 均成功，线上 16 项关键 HTML/CSS/JS/SVG 资源 HTTP `200` 校验通过）。
 
 ## 后续维护
 
